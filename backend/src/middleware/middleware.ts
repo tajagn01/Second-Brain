@@ -6,7 +6,7 @@ dotenv.config()
 
 
 
-const USER_JWT_SECRET = process.env.USER_JWT_SECRET || "randomjwtsecret";
+import { USER_JWT_SECRET } from "../config/auth";
 
 interface userType {
     email: string;
@@ -24,7 +24,7 @@ interface customRequest extends Request {
 async function userMiddleware(req: customRequest, res: Response, next: NextFunction) {
     try {
         const token = req.headers.authorization?.split(' ')[1];
-        console.log("token" + token)
+
         if (!token) {
             res.status(401).json({
                 message: "No token exist , auth denied"

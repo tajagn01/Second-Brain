@@ -4,7 +4,7 @@ import bcryptjs from "bcryptjs"
 import jwt from "jsonwebtoken"
 import { ContentModel, UserModel } from "../db/db";
 import userMiddleware from "../middleware/middleware";
-const USER_JWT_SECRET = process.env.USER_JWT_SECRET || "randomjwtsecret"
+import { USER_JWT_SECRET } from "../config/auth";
 
 
 
@@ -35,7 +35,7 @@ userRouter.post("/signup", async (req: Request, res: Response) => {
 
     try {
         const hashedPassword = await bcryptjs.hash(password, 5);
-        console.log(hashedPassword);
+
         await UserModel.create({
             email,
             username,
@@ -71,7 +71,7 @@ userRouter.post("/signin", async (req: Request, res: Response) => {
         const token = jwt.sign({
             id: user._id.toString()
         }, USER_JWT_SECRET)
-        console.log("token" + token)
+
         res.status(200).json({
             token: token,
             user: {
