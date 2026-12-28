@@ -22,12 +22,12 @@ Start Command: npm start
 **Environment Variables (Set in Render Dashboard):**
 ```
 PORT=10000
-MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/dbname
-USER_JWT_SECRET=your_strong_secret_key
+MONGO_URI=<configure in your deployment environment>
+USER_JWT_SECRET=<configure in your deployment environment>
 SHARABLE_LINK_HOST=https://secondbrain001.netlify.app
 ALLOWED_WEB_ORIGINS=https://secondbrain001.netlify.app
 NODE_ENV=production
-GEMINI_API_KEY=your_gemini_api_key
+GEMINI_API_KEY=<configure in your deployment environment>
 ```
 
 ---
